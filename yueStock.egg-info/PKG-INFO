@@ -1,0 +1,46 @@
+Metadata-Version: 2.1
+Name: yueStock
+Version: 1.0.0
+Summary: 金亥跃江 股票数据 Python SDK — 对接 yueshushu.top StockApi 后端接口
+Home-page: https://www.yueshushu.top/Stock
+Author: 金亥跃江聊量化
+Author-email: 
+License: MIT
+Keywords: stock finance quantitative trading api sdk 股票 量化 金融
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Financial and Insurance Industry
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Topic :: Office/Business :: Financial :: Investment
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.8
+Description-Content-Type: text/plain
+Provides-Extra: dev
+Provides-Extra: docs
+
+
+yueStock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，
+将 Java 后端暴露的 REST API 封装为简洁的 Python 调用方式。
+
+主要特性:
+    - 完整覆盖 9 大业务模块、62 个接口
+    - 统一的 Authorization Token 鉴权机制
+    - 支持股票交易、行情历史、板块分析、AI 预测、节假日查询等功能
+    - 纯 requests 实现，零重量级依赖
+
+安装:
+    pip install yueStock
+
+快速开始:
+    from topStock import StockClient
+
+    client = StockClient(token="your_api_token")
+    deals = client.trade.deal()
+    stocks = client.stock.find_by_code(keyword="000001")

@@ -1,0 +1,11 @@
+requests>=2.20.0
+
+[dev]
+pytest>=6.0
+pytest-cov
+twine>=3.0
+wheel
+
+[docs]
+sphinx>=4.0
+sphinx-rtd-theme
