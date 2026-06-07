@@ -1,11 +1,11 @@
-# yueStock — 悦书树股票数据 Python SDK
+# yuestock — 岳叔叔股票数据 Python SDK
 
-> **PyPI 包名**: `yueStock`  
-> **Python 模块名**: `topStock`  
+> **PyPI 包名**: `yuestock`  
+> **Python 模块名**: `yuestock`  
 > **版本**: 1.0.0  
 > **Python 版本要求**: >= 3.8  
 > **作者**: 岳泽霖  
-> **项目主页**: https://www.yueshushu.top/
+> **项目主页**: https://www.yueshushu.top/Stock
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 1. 项目简介
 
-`yueStock` 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，将 Java 后端暴露的 **62 个 REST API** 封装为简洁的 Python 调用方式。
+`yuestock` 是岳叔叔（yueshushu.top）股票数据平台的官方 Python SDK，将 Java 后端暴露的 **62 个 REST API** 封装为简洁的 Python 调用方式。
 
 ### 主要特性
 
@@ -64,22 +64,22 @@
 ### 从 PyPI 安装（推荐）
 
 ```bash
-pip install yueStock
+pip install yuestock
 ```
 
 ### 从源码安装
 
 ```bash
-git clone https://github.com/your-repo/yueStock.git
-cd yueStock
+git clone https://github.com/your-repo/yuestock.git
+cd yuestock
 pip install -e .
 ```
 
 ### 验证安装
 
 ```python
-import topStock
-print(topStock.__version__)   # 输出: 1.0.0
+import yuestock
+print(yuestock.__version__)   # 输出: 1.0.0
 ```
 
 ---
@@ -89,9 +89,9 @@ print(topStock.__version__)   # 输出: 1.0.0
 ### 3.1 初始化客户端
 
 ```python
-from topStock import StockClient
+from yuestock import StockClient
 
-# 使用默认 base_url 和超时时间
+# 使用默认 base_url 和超时时间  可用 stock   可以前往 https://www.yueshushu.top/Stock 注册后获取该值
 client = StockClient(token="your_api_token_here")
 
 # 或自定义配置
@@ -715,7 +715,7 @@ result = client.holiday.get_trade_days("2024-01-01", "2024-01-31")
 
 ## 6. 异常处理
 
-SDK 定义了 3 种自定义异常，均继承自 `TopStockError`:
+SDK 定义了 3 种自定义异常，均继承自 `YuestockError`:
 
 | 异常类 | 触发场景 | 建议处理 |
 |--------|----------|----------|
@@ -726,8 +726,8 @@ SDK 定义了 3 种自定义异常，均继承自 `TopStockError`:
 ### 6.1 捕获示例
 
 ```python
-from topStock import StockClient
-from topStock.exceptions import AuthenticationError, RequestError, ApiError
+from yuestock import StockClient
+from yuestock.exceptions import AuthenticationError, RequestError, ApiError
 
 client = StockClient(token="your_token")
 
@@ -797,11 +797,12 @@ for t in threads:
 
 ### Q1: Token 从哪里获取？
 
-请联系悦书树平台管理员，在管理后台生成 API Token。
+请联系岳叔叔平台管理员，在管理后台生成 API Token。
 
 ### Q2: 返回的数据中 `data` 字段是什么类型？
 
 `data` 字段的类型因接口而异，可能是:
+
 - `list[dict]` — 列表型数据（如股票列表、成交记录）
 - `dict` — 单条对象（如资金概况、实时行情）
 - `list[str]` / `list[float]` — 简单值列表（如收盘价序列）
@@ -820,7 +821,7 @@ for t in threads:
 ### Q5: 如何升级 SDK？
 
 ```bash
-pip install --upgrade yueStock
+pip install --upgrade yuestock
 ```
 
 ---

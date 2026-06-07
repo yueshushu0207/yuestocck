@@ -1,5 +1,5 @@
-Metadata-Version: 2.1
-Name: yueStock
+Metadata-Version: 2.4
+Name: yuestock
 Version: 1.0.0
 Summary: 金亥跃江 股票数据 Python SDK — 对接 yueshushu.top StockApi 后端接口
 Home-page: https://www.yueshushu.top/Stock
@@ -22,11 +22,29 @@ Classifier: Topic :: Office/Business :: Financial :: Investment
 Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Requires-Python: >=3.8
 Description-Content-Type: text/plain
+Requires-Dist: requests>=2.20.0
 Provides-Extra: dev
+Requires-Dist: pytest>=6.0; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: twine>=3.0; extra == "dev"
+Requires-Dist: wheel; extra == "dev"
 Provides-Extra: docs
+Requires-Dist: sphinx>=4.0; extra == "docs"
+Requires-Dist: sphinx-rtd-theme; extra == "docs"
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
 
 
-yueStock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，
+yuestock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，
 将 Java 后端暴露的 REST API 封装为简洁的 Python 调用方式。
 
 主要特性:
@@ -36,10 +54,10 @@ yueStock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK�
     - 纯 requests 实现，零重量级依赖
 
 安装:
-    pip install yueStock
+    pip install yuestock
 
 快速开始:
-    from topStock import StockClient
+    from yuestock import StockClient
 
     client = StockClient(token="your_api_token")
     deals = client.trade.deal()

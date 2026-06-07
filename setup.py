@@ -1,5 +1,5 @@
 """
-yueStock setup.py
+yuestock setup.py
 =================
 
 打包配置文件，用于构建可分发的 Python 包。
@@ -25,14 +25,14 @@ from setuptools import setup, find_packages
 # =============================================================================
 # 包元数据
 # =============================================================================
-PACKAGE_NAME = "yueStock"            # PyPI 上的包名（pip install yueStock）
-MODULE_NAME = "topStock"             # 导入时的模块名（import topStock）
+PACKAGE_NAME = "yuestock"            # PyPI 上的包名（pip install yuestock）
+MODULE_NAME = "yuestock"             # 导入时的模块名（import yuestock）
 VERSION = "1.0.0"                    # 初始版本号，遵循语义化版本规范
 AUTHOR = "金亥跃江聊量化"                    # 作者名称
 AUTHOR_EMAIL = ""                    # 作者邮箱（如有可填写）
 DESCRIPTION = "金亥跃江 股票数据 Python SDK — 对接 yueshushu.top StockApi 后端接口"
 LONG_DESCRIPTION = """
-yueStock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，
+yuestock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK，
 将 Java 后端暴露的 REST API 封装为简洁的 Python 调用方式。
 
 主要特性:
@@ -42,10 +42,10 @@ yueStock 是悦书树（yueshushu.top）股票数据平台的官方 Python SDK�
     - 纯 requests 实现，零重量级依赖
 
 安装:
-    pip install yueStock
+    pip install yuestock
 
 快速开始:
-    from topStock import StockClient
+    from yuestock import StockClient
 
     client = StockClient(token="your_api_token")
     deals = client.trade.deal()
@@ -126,7 +126,7 @@ setup(
     # --- 入口点（CLI 命令，可选）---
     # entry_points={
     #     "console_scripts": [
-    #         "topstock=topStock.cli:main",
+    #         "yuestock=yuestock.cli:main",
     #     ],
     # },
 
